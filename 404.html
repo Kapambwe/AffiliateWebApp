@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neosoft Affiliate Portal</title>
+    <base href="/AffiliateWebApp/" />
+    <link href="_framework/dotnet.ekkkr4mkgf.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-4m/ezvRCC7GDJUpNUPOD4vL1fnvXv7LD1TMOksfTYWA=" />
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
+     <link rel="stylesheet" href="_content/Radzen.Blazor/css/material-base.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="AffiliateWebApp.styles.css" rel="stylesheet" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.ekkkr4mkgf.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.o8ly3z2t6s.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.uyfhwbfd13.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.ekkkr4mkgf.js": "sha256-4m/ezvRCC7GDJUpNUPOD4vL1fnvXv7LD1TMOksfTYWA=",
+    "./_framework/dotnet.js": "sha256-4m/ezvRCC7GDJUpNUPOD4vL1fnvXv7LD1TMOksfTYWA=",
+    "./_framework/dotnet.native.js": "sha256-+LB0N4oy6Dj6HE2qSX0hkQlqoQJEykREFVPhTNHpwwM=",
+    "./_framework/dotnet.native.o8ly3z2t6s.js": "sha256-+LB0N4oy6Dj6HE2qSX0hkQlqoQJEykREFVPhTNHpwwM=",
+    "./_framework/dotnet.runtime.js": "sha256-FsddKLA9kAdfVKI0lZFago0rrc/gNe0yrVtP7+D/qN0=",
+    "./_framework/dotnet.runtime.uyfhwbfd13.js": "sha256-FsddKLA9kAdfVKI0lZFago0rrc/gNe0yrVtP7+D/qN0="
+  }
+}</script>
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script src="_content/Radzen.Blazor/Radzen.Blazor.js"></script>
+    <script src="_content/Component.Internet.Available/internetAvailability.js"></script>
+    <script src="_content/Component.SupportWidget/supportWidgetInterop.js"></script>
+    <script>
+        window.clipboardCopy = {
+            copyText: function(text) {
+                navigator.clipboard.writeText(text).then(function () {
+                    console.log('Copied to clipboard: ' + text);
+                })
+                .catch(function (error) {
+                    console.error('Error copying text to clipboard: ' + error);
+                });
+            }
+        };
+        window.fileDownload = {
+            download: function(fileName, content, contentType) {
+                const blob = new Blob([content], { type: contentType || 'application/octet-stream' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+            }
+        };
+    </script>
+ <script>
+        // If redirected from 404.html, restore path
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const path = params.get('path');
+            if (path) {
+                window.history.replaceState(null, '', '/AffiliateWebApp' + decodeURIComponent(path));
+            }
+        })();
+    </script>
+</body>
+
+</html>
